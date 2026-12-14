@@ -28,6 +28,29 @@ export function calculateSummary(journeys) {
   );
 }
 
+export function escapeCsvCell(value) {
+  const rawValue = String(value ?? "");
+  const formulaSafeValue = /^\s*[=+\-@]/.test(rawValue) ? `'${rawValue}` : rawValue;
+  return `"${formulaSafeValue.replaceAll('"', '""')}"`;
+}
+
+export function buildJourneyCsv(journeys) {
+  const headings = ["Date", "Time", "Route", "Mode", "Duration (minutes)", "Distance (km)", "Cost (SGD)"];
+  const rows = journeys.map((journey) => [
+    journey.date,
+    journey.time,
+    journey.route,
+    journey.mode,
+    journey.durationMin,
+    journey.distanceKm.toFixed(1),
+    journey.costSgd.toFixed(2)
+  ]);
+
+  return [headings, ...rows]
+    .map((row) => row.map(escapeCsvCell).join(","))
+    .join("\r\n");
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
