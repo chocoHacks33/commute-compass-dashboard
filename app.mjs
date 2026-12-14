@@ -1,5 +1,6 @@
 import {
   calculateSummary,
+  calculateBudgetStatus,
   formatCurrency,
   formatDate,
   formatDecimal,
@@ -7,6 +8,29 @@ import {
 } from "./lib.mjs";
 
 const rows = document.querySelector("#journey-rows");
+const budgetForm = document.querySelector("#budget-form");
+const budgetInput = document.querySelector("#budget-input");
+const budgetProgress = document.querySelector("#budget-progress");
+const budgetUsed = document.querySelector("#budget-used");
+const budgetMessage = document.querySelector("#budget-message");
+const budgetStorageKey = "commute-compass-weekly-budget";
+
+function readSavedBudget() {
+  try {
+    const savedBudget = Number(localStorage.getItem(budgetStorageKey));
+    return savedBudget > 0 ? savedBudget : 20;
+  } catch {
+    return 20;
+  }
+}
+
+function saveBudget(value) {
+  try {
+    localStorage.setItem(budgetStorageKey, String(value));
+  } catch {
+    // The budget still works for this session when storage is unavailable.
+  }
+}
 
 function renderSummary(journeys) {
   const summary = calculateSummary(journeys);
@@ -41,5 +65,27 @@ function renderRows(journeys) {
   );
 }
 
+function renderBudget(budgetSgd) {
+  const { costSgd } = calculateSummary(sampleJourneys);
+  const status = calculateBudgetStatus(costSgd, budgetSgd);
+  budgetInput.value = String(status.budgetSgd);
+  budgetProgress.value = Math.min(status.percentUsed, 100);
+  budgetProgress.setAttribute("aria-label", `${status.percentUsed}% of weekly travel budget used`);
+  budgetUsed.textContent = `${formatCurrency(costSgd)} of ${formatCurrency(status.budgetSgd)} used`;
+  budgetMessage.textContent = status.isOverBudget
+    ? `${formatCurrency(Math.abs(status.remainingSgd))} over budget`
+    : `${formatCurrency(status.remainingSgd)} remaining`;
+  budgetMessage.classList.toggle("is-over-budget", status.isOverBudget);
+}
+
+budgetForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const budgetSgd = Number(budgetInput.value);
+  if (!budgetInput.reportValidity() || budgetSgd <= 0) return;
+  saveBudget(budgetSgd);
+  renderBudget(budgetSgd);
+});
+
 renderSummary(sampleJourneys);
 renderRows(sampleJourneys);
+renderBudget(readSavedBudget());
