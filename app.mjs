@@ -1,5 +1,6 @@
 import {
   calculateSummary,
+  filterJourneysByMode,
   formatCurrency,
   formatDate,
   formatDecimal,
@@ -7,6 +8,7 @@ import {
 } from "./lib.mjs";
 
 const rows = document.querySelector("#journey-rows");
+const modeFilter = document.querySelector("#mode-filter");
 
 function renderSummary(journeys) {
   const summary = calculateSummary(journeys);
@@ -41,5 +43,11 @@ function renderRows(journeys) {
   );
 }
 
-renderSummary(sampleJourneys);
-renderRows(sampleJourneys);
+function renderDashboard() {
+  const journeys = filterJourneysByMode(sampleJourneys, modeFilter.value);
+  renderSummary(journeys);
+  renderRows(journeys);
+}
+
+modeFilter.addEventListener("change", renderDashboard);
+renderDashboard();

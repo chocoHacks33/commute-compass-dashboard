@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   calculateSummary,
+  filterJourneysByMode,
   formatCurrency,
   formatDate,
   formatDecimal,
@@ -35,6 +36,17 @@ test("empty summaries start at zero", () => {
 test("sample data spans several travel modes and days", () => {
   assert.equal(new Set(sampleJourneys.map((journey) => journey.date)).size, 7);
   assert.deepEqual([...new Set(sampleJourneys.map((journey) => journey.mode))].sort(), ["Bicycle", "Bus", "Train", "Walk"]);
+});
+
+test("mode filter returns only journeys for the selected mode", () => {
+  const busJourneys = filterJourneysByMode(sampleJourneys, "Bus");
+
+  assert.equal(busJourneys.length, 4);
+  assert.ok(busJourneys.every((journey) => journey.mode === "Bus"));
+});
+
+test("all mode preserves the complete journey collection", () => {
+  assert.equal(filterJourneysByMode(sampleJourneys, "all"), sampleJourneys);
 });
 
 test("formatters produce readable Singapore labels", () => {

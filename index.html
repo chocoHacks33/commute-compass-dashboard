@@ -51,7 +51,17 @@
             <p class="eyebrow">Journey log</p>
             <h2 id="log-title">This week’s travel</h2>
           </div>
-          <p id="log-summary" class="panel-note"></p>
+          <div class="panel-actions">
+            <label for="mode-filter">Travel mode</label>
+            <select id="mode-filter">
+              <option value="all">All modes</option>
+              <option value="Bicycle">Bicycle</option>
+              <option value="Bus">Bus</option>
+              <option value="Train">Train</option>
+              <option value="Walk">Walk</option>
+            </select>
+            <p id="log-summary" class="panel-note" aria-live="polite"></p>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
