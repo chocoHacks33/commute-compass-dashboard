@@ -1,4 +1,5 @@
 import {
+  buildJourneyCsv,
   calculateSummary,
   formatCurrency,
   formatDate,
@@ -7,6 +8,7 @@ import {
 } from "./lib.mjs";
 
 const rows = document.querySelector("#journey-rows");
+const exportButton = document.querySelector("#export-csv");
 
 function renderSummary(journeys) {
   const summary = calculateSummary(journeys);
@@ -40,6 +42,21 @@ function renderRows(journeys) {
     })
   );
 }
+
+function downloadCsv() {
+  const csv = buildJourneyCsv(sampleJourneys);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const downloadUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.download = "commute-compass-2026-12-07-to-2026-12-13.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(downloadUrl);
+}
+
+exportButton.addEventListener("click", downloadCsv);
 
 renderSummary(sampleJourneys);
 renderRows(sampleJourneys);
