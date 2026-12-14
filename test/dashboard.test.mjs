@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   calculateSummary,
+  calculateBudgetStatus,
   formatCurrency,
   formatDate,
   formatDecimal,
@@ -30,6 +31,23 @@ test("empty summaries start at zero", () => {
     costSgd: 0,
     journeyCount: 0
   });
+});
+
+test("calculateBudgetStatus reports remaining budget and usage", () => {
+  assert.deepEqual(calculateBudgetStatus(12.5, 20), {
+    budgetSgd: 20,
+    remainingSgd: 7.5,
+    percentUsed: 63,
+    isOverBudget: false
+  });
+});
+
+test("calculateBudgetStatus identifies overspending", () => {
+  const status = calculateBudgetStatus(25, 20);
+
+  assert.equal(status.remainingSgd, -5);
+  assert.equal(status.percentUsed, 125);
+  assert.equal(status.isOverBudget, true);
 });
 
 test("sample data spans several travel modes and days", () => {

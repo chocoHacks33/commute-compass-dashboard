@@ -28,6 +28,18 @@ export function calculateSummary(journeys) {
   );
 }
 
+export function calculateBudgetStatus(costSgd, budgetSgd) {
+  const safeBudget = Number.isFinite(budgetSgd) && budgetSgd > 0 ? budgetSgd : 0;
+  const remainingSgd = safeBudget - costSgd;
+
+  return {
+    budgetSgd: safeBudget,
+    remainingSgd,
+    percentUsed: safeBudget === 0 ? 0 : Math.round((costSgd / safeBudget) * 100),
+    isOverBudget: remainingSgd < 0
+  };
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
