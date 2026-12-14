@@ -28,6 +28,31 @@ export function calculateSummary(journeys) {
   );
 }
 
+export const emissionsKgPerPassengerKm = {
+  Bicycle: 0,
+  Bus: 0.089,
+  Train: 0.035,
+  Walk: 0
+};
+
+export function estimateEmissionsByMode(journeys, factors = emissionsKgPerPassengerKm) {
+  const breakdown = journeys.reduce((modes, journey) => {
+    const current = modes[journey.mode] ?? { mode: journey.mode, distanceKm: 0, emissionsKg: 0 };
+    current.distanceKm += journey.distanceKm;
+    current.emissionsKg += journey.distanceKm * (factors[journey.mode] ?? 0);
+    modes[journey.mode] = current;
+    return modes;
+  }, {});
+
+  return Object.values(breakdown)
+    .map((item) => ({
+      ...item,
+      distanceKm: Number(item.distanceKm.toFixed(1)),
+      emissionsKg: Number(item.emissionsKg.toFixed(2))
+    }))
+    .sort((left, right) => right.emissionsKg - left.emissionsKg || left.mode.localeCompare(right.mode));
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
