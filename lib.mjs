@@ -28,6 +28,11 @@ export function calculateSummary(journeys) {
   );
 }
 
+export function filterJourneysByMode(journeys, mode) {
+  if (mode === "all") return journeys;
+  return journeys.filter((journey) => journey.mode === mode);
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {

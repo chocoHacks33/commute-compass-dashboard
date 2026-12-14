@@ -167,6 +167,39 @@ h2 {
   font-size: 0.9rem;
 }
 
+.panel-actions {
+  display: grid;
+  grid-template-columns: auto minmax(9rem, 1fr);
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.panel-actions label {
+  color: var(--blue-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.panel-actions select {
+  min-height: 2.4rem;
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.panel-actions select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.panel-actions .panel-note {
+  grid-column: 1 / -1;
+  text-align: right;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -230,4 +263,6 @@ footer {
   .stat-card { min-height: 135px; }
   .stat-card span { margin-bottom: 1rem; }
   .panel-heading { align-items: start; flex-direction: column; }
+  .panel-actions { width: 100%; }
+  .panel-actions .panel-note { text-align: left; }
 }
