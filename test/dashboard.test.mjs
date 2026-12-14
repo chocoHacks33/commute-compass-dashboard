@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  buildDailyDuration,
   calculateSummary,
   formatCurrency,
   formatDate,
@@ -35,6 +36,20 @@ test("empty summaries start at zero", () => {
 test("sample data spans several travel modes and days", () => {
   assert.equal(new Set(sampleJourneys.map((journey) => journey.date)).size, 7);
   assert.deepEqual([...new Set(sampleJourneys.map((journey) => journey.mode))].sort(), ["Bicycle", "Bus", "Train", "Walk"]);
+});
+
+test("buildDailyDuration combines trips and orders days", () => {
+  assert.deepEqual(
+    buildDailyDuration([
+      { date: "2026-12-08", durationMin: 15 },
+      { date: "2026-12-07", durationMin: 20 },
+      { date: "2026-12-08", durationMin: 10 }
+    ]),
+    [
+      { date: "2026-12-07", durationMin: 20 },
+      { date: "2026-12-08", durationMin: 25 }
+    ]
+  );
 });
 
 test("formatters produce readable Singapore labels", () => {

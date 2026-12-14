@@ -28,6 +28,17 @@ export function calculateSummary(journeys) {
   );
 }
 
+export function buildDailyDuration(journeys) {
+  const totals = journeys.reduce((days, journey) => {
+    days[journey.date] = (days[journey.date] ?? 0) + journey.durationMin;
+    return days;
+  }, {});
+
+  return Object.entries(totals)
+    .sort(([leftDate], [rightDate]) => leftDate.localeCompare(rightDate))
+    .map(([date, durationMin]) => ({ date, durationMin }));
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
