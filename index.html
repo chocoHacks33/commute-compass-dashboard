@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A clear dashboard for reviewing weekly commute patterns." />
+    <title>Commute Compass</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to dashboard</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Personal mobility dashboard</p>
+        <h1>Commute Compass</h1>
+        <p class="intro">See where your travel time and money went, one journey at a time.</p>
+      </div>
+      <div class="week-chip" aria-label="Current sample period">
+        <span>Sample week</span>
+        <strong>7–13 Dec</strong>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="stats-grid" aria-label="Weekly commute summary">
+        <article class="stat-card stat-card--primary">
+          <span>Travel time</span>
+          <strong id="total-duration">0 min</strong>
+          <small>Across all journeys</small>
+        </article>
+        <article class="stat-card">
+          <span>Distance</span>
+          <strong id="total-distance">0 km</strong>
+          <small>Total distance covered</small>
+        </article>
+        <article class="stat-card">
+          <span>Transport cost</span>
+          <strong id="total-cost">$0.00</strong>
+          <small>Fare and ride costs</small>
+        </article>
+        <article class="stat-card">
+          <span>Journeys</span>
+          <strong id="journey-count">0</strong>
+          <small>Individual trips logged</small>
+        </article>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="log-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Journey log</p>
+            <h2 id="log-title">This week’s travel</h2>
+          </div>
+          <p id="log-summary" class="panel-note"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Journeys during the sample week</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col">Route</th>
+                <th scope="col">Mode</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Distance</th>
+                <th scope="col">Cost</th>
+              </tr>
+            </thead>
+            <tbody id="journey-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Sample data stays in your browser. Built as a lightweight planning aid.</p>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
