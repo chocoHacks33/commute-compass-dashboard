@@ -19,10 +19,13 @@ function resolveRequestPath(pathname) {
   return filePath;
 }
 
-const server = createServer(async (request, response) => {
+export const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url ?? "/", `http://${request.headers.host ?? "localhost"}`);
     const filePath = resolveRequestPath(decodeURIComponent(url.pathname));
+    // Only publish the dashboard entry points and browser modules.
+    const publicFile = /^\/(?:index\.html|styles\.css|(?!server\.)[a-z0-9-]+\.mjs)$/.test(url.pathname);
+    if (url.pathname !== "/" && !publicFile) throw new Error("Private file");
     if (!filePath) throw new Error("Invalid path");
     await access(filePath);
     if (!(await stat(filePath)).isFile()) throw new Error("Not a file");
@@ -34,6 +37,6 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(port, () => {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) server.listen(port, () => {
   console.log(`Commute Compass is running at http://localhost:${port}`);
 });
