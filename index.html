@@ -26,7 +26,12 @@
         <article class="stat-card stat-card--primary">
           <span>Travel time</span>
           <strong id="total-duration">0 min</strong>
-          <small>Across all journeys</small>
+          <small id="long-trips"></small>
+          <script type="module">
+            import { sampleJourneys } from "./lib.mjs";
+            import { longTrips as describe } from "./long-trips.mjs";
+            document.querySelector("#long-trips").textContent = describe(sampleJourneys);
+          </script>
         </article>
         <article class="stat-card">
           <span>Distance</span>
