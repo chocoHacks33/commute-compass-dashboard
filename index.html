@@ -31,7 +31,12 @@
         <article class="stat-card">
           <span>Distance</span>
           <strong id="total-distance">0 km</strong>
-          <small>Total distance covered</small>
+          <small id="travel-speed"></small>
+          <script type="module">
+            import { sampleJourneys } from "./lib.mjs";
+            import { travelSpeed as describe } from "./travel-speed.mjs";
+            document.querySelector("#travel-speed").textContent = describe(sampleJourneys);
+          </script>
         </article>
         <article class="stat-card">
           <span>Transport cost</span>
