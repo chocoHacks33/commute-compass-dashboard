@@ -41,7 +41,12 @@
         <article class="stat-card">
           <span>Journeys</span>
           <strong id="journey-count">0</strong>
-          <small>Individual trips logged</small>
+          <small id="mode-mix"></small>
+          <script type="module">
+            import { sampleJourneys } from "./lib.mjs";
+            import { modeMix as describe } from "./mode-mix.mjs";
+            document.querySelector("#mode-mix").textContent = describe(sampleJourneys);
+          </script>
         </article>
       </section>
 
