@@ -50,6 +50,12 @@
           <div>
             <p class="eyebrow">Journey log</p>
             <h2 id="log-title">This week’s travel</h2>
+            <p id="busy-days"></p>
+        <script type="module">
+          import { sampleJourneys } from "./lib.mjs";
+          import { busyDays as describe } from "./busy-days.mjs";
+          document.querySelector("#busy-days").textContent = describe(sampleJourneys);
+        </script>
           </div>
           <p id="log-summary" class="panel-note"></p>
         </div>
