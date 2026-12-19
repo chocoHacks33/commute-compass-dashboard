@@ -36,7 +36,12 @@
         <article class="stat-card">
           <span>Transport cost</span>
           <strong id="total-cost">$0.00</strong>
-          <small>Fare and ride costs</small>
+          <small id="paid-fare"></small>
+          <script type="module">
+            import { sampleJourneys } from "./lib.mjs";
+            import { paidFare as describe } from "./paid-fare.mjs";
+            document.querySelector("#paid-fare").textContent = describe(sampleJourneys);
+          </script>
         </article>
         <article class="stat-card">
           <span>Journeys</span>
