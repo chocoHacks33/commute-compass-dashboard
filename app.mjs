@@ -5,10 +5,12 @@ import {
   formatDecimal,
   sampleJourneys
 } from "./lib.mjs";
+import { dailyTime } from "./daily-time.mjs";
 
 const rows = document.querySelector("#journey-rows");
 
 function renderSummary(journeys) {
+  document.querySelector("#daily-time").textContent = dailyTime(journeys);
   const summary = calculateSummary(journeys);
   document.querySelector("#total-duration").textContent = `${summary.durationMin} min`;
   document.querySelector("#total-distance").textContent = `${formatDecimal(summary.distanceKm)} km`;
