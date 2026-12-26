@@ -5,10 +5,12 @@ import {
   formatDecimal,
   sampleJourneys
 } from "./lib.mjs";
+import { longestLeg } from "./longest-leg.mjs";
 
 const rows = document.querySelector("#journey-rows");
 
 function renderSummary(journeys) {
+  document.querySelector("#longest-leg").textContent = longestLeg(journeys);
   const summary = calculateSummary(journeys);
   document.querySelector("#total-duration").textContent = `${summary.durationMin} min`;
   document.querySelector("#total-distance").textContent = `${formatDecimal(summary.distanceKm)} km`;
