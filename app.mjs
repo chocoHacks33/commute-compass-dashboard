@@ -43,3 +43,13 @@ function renderRows(journeys) {
 
 renderSummary(sampleJourneys);
 renderRows(sampleJourneys);
+
+import { searchRoutes } from "./lib.mjs";
+
+const search = document.querySelector("#route");
+search.addEventListener("input", () => {
+  const matches = searchRoutes(sampleJourneys, search.value);
+  renderRows(matches);
+  document.querySelector("#matches").textContent =
+    `Showing ${matches.length} of ${sampleJourneys.length} journeys. Totals cover the full week.`;
+});
