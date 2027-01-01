@@ -43,3 +43,10 @@ function renderRows(journeys) {
 
 renderSummary(sampleJourneys);
 renderRows(sampleJourneys);
+
+import { highestSpendMode } from "./lib.mjs";
+
+const leader = highestSpendMode(sampleJourneys);
+document.querySelector("#fare-leader").textContent = leader
+  ? `Top spend · ${leader.modes.join(" / ")} (${formatCurrency(leader.amount)} per mode)`
+  : "No paid journeys";

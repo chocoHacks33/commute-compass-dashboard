@@ -47,3 +47,14 @@ export function formatCurrency(value, locale = "en-SG") {
 export function formatDecimal(value) {
   return new Intl.NumberFormat("en-SG", { maximumFractionDigits: 1 }).format(value);
 }
+
+export function highestSpendMode(rows) {
+  const cents = new Map();
+  for (const { mode, costSgd } of rows) {
+    cents.set(mode, (cents.get(mode) ?? 0) + Math.round(costSgd * 100));
+  }
+  const max = Math.max(0, ...cents.values());
+  if (!max) return null;
+  const modes = [...cents.keys()].filter(mode => cents.get(mode) === max);
+  return { modes, amount: max / 100 };
+}
