@@ -231,3 +231,21 @@ footer {
   .stat-card span { margin-bottom: 1rem; }
   .panel-heading { align-items: start; flex-direction: column; }
 }
+
+@media print {
+  @page { size: landscape; margin: 12mm; }
+
+  body, .stat-card, .panel, .week-chip {
+    background: white;
+    box-shadow: none;
+  }
+
+  body * { color: black !important; }
+  .skip-link, footer { display: none; }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  .table-wrap, .log-panel { overflow: visible; }
+  table { width: 100%; min-width: 0; }
+  th, td { padding: 4pt; white-space: normal; font-size: 10pt; }
+  thead { display: table-header-group; }
+  tr, .stat-card { break-inside: avoid; }
+}
