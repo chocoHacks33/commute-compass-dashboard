@@ -47,3 +47,8 @@ export function formatCurrency(value, locale = "en-SG") {
 export function formatDecimal(value) {
   return new Intl.NumberFormat("en-SG", { maximumFractionDigits: 1 }).format(value);
 }
+
+export function searchRoutes(journeys, query) {
+  const term = query.trim().toLowerCase();
+  return journeys.filter(journey => journey.route.toLowerCase().includes(term));
+}
